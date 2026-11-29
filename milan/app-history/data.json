@@ -18771,12 +18771,12 @@
   },
   {
     "date": "2026-11-29",
-    "minTemp": 8,
+    "minTemp": 2.7,
     "maxTemp": 9.9,
-    "meanTemp": 9.1,
+    "meanTemp": 6.6,
     "minHumidity": 68,
-    "maxHumidity": 68,
-    "meanHumidity": 68,
-    "readings": 3
+    "maxHumidity": 94,
+    "meanHumidity": 81,
+    "readings": 6
   }
 ]
