@@ -6291,12 +6291,12 @@
   },
   {
     "date": "2026-11-29",
-    "minTemp": 20.700000762939453,
+    "minTemp": 20,
     "maxTemp": 20.700000762939453,
-    "meanTemp": 20.7,
-    "minHumidity": 47.20000076293945,
+    "meanTemp": 20.4,
+    "minHumidity": 38.20000076293945,
     "maxHumidity": 47.20000076293945,
-    "meanHumidity": 47.2,
-    "readings": 1
+    "meanHumidity": 42.7,
+    "readings": 2
   }
 ]
