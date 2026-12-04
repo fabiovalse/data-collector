@@ -18812,11 +18812,11 @@
   {
     "date": "2026-12-04",
     "minTemp": 2.2,
-    "maxTemp": 2.3,
-    "meanTemp": 2.3,
+    "maxTemp": 5,
+    "meanTemp": 3.1,
     "minHumidity": 91,
-    "maxHumidity": 91,
-    "meanHumidity": 91,
-    "readings": 3
+    "maxHumidity": 93,
+    "meanHumidity": 92,
+    "readings": 6
   }
 ]
