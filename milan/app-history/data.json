@@ -18821,12 +18821,12 @@
   },
   {
     "date": "2026-12-05",
-    "minTemp": 7.2,
+    "minTemp": 1.6,
     "maxTemp": 10.6,
-    "meanTemp": 8.9,
+    "meanTemp": 5.9,
     "minHumidity": 60,
-    "maxHumidity": 60,
-    "meanHumidity": 60,
-    "readings": 3
+    "maxHumidity": 90,
+    "meanHumidity": 75,
+    "readings": 6
   }
 ]
