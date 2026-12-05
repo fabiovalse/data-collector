@@ -6353,6 +6353,16 @@
       "maxHumidity": 45.5,
       "meanHumidity": 44.6,
       "readings": 2
+    },
+    {
+      "date": "2026-12-05",
+      "minTemp": 19.899999618530273,
+      "maxTemp": 19.899999618530273,
+      "meanTemp": 19.9,
+      "minHumidity": 43.79999923706055,
+      "maxHumidity": 43.79999923706055,
+      "meanHumidity": 43.8,
+      "readings": 1
     }
   ]
 }
