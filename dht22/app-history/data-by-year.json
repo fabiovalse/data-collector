@@ -6376,13 +6376,13 @@
     },
     {
       "date": "2026-12-07",
-      "minTemp": 19.899999618530273,
+      "minTemp": 19.600000381469727,
       "maxTemp": 19.899999618530273,
-      "meanTemp": 19.9,
-      "minHumidity": 44.599998474121094,
+      "meanTemp": 19.8,
+      "minHumidity": 43.79999923706055,
       "maxHumidity": 44.599998474121094,
-      "meanHumidity": 44.6,
-      "readings": 1
+      "meanHumidity": 44.2,
+      "readings": 2
     }
   ]
 }
