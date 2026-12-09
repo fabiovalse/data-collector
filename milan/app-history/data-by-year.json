@@ -18873,12 +18873,12 @@
     {
       "date": "2026-12-09",
       "minTemp": 0.8,
-      "maxTemp": 4.4,
-      "meanTemp": 2.8,
-      "minHumidity": 91,
+      "maxTemp": 6.1,
+      "meanTemp": 3.8,
+      "minHumidity": 89,
       "maxHumidity": 91,
-      "meanHumidity": 91,
-      "readings": 3
+      "meanHumidity": 90,
+      "readings": 6
     }
   ]
 }
