@@ -18933,12 +18933,12 @@
     {
       "date": "2026-12-16",
       "minTemp": 3.2,
-      "maxTemp": 5,
-      "meanTemp": 4.1,
+      "maxTemp": 8.9,
+      "meanTemp": 5.5,
       "minHumidity": 88,
       "maxHumidity": 88,
       "meanHumidity": 88,
-      "readings": 3
+      "readings": 6
     }
   ]
 }
