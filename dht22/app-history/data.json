@@ -6472,11 +6472,11 @@
   {
     "date": "2026-12-17",
     "minTemp": 19.799999237060547,
-    "maxTemp": 20,
-    "meanTemp": 19.9,
+    "maxTemp": 20.200000762939453,
+    "meanTemp": 20,
     "minHumidity": 48.79999923706055,
-    "maxHumidity": 49.400001525878906,
-    "meanHumidity": 49.1,
-    "readings": 2
+    "maxHumidity": 52.599998474121094,
+    "meanHumidity": 50.3,
+    "readings": 3
   }
 ]
