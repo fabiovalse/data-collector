@@ -6488,11 +6488,11 @@
       "date": "2026-12-18",
       "minTemp": 19.799999237060547,
       "maxTemp": 20.100000381469727,
-      "meanTemp": 19.9,
+      "meanTemp": 20,
       "minHumidity": 50.900001525878906,
       "maxHumidity": 54,
       "meanHumidity": 52.5,
-      "readings": 2
+      "readings": 3
     }
   ]
 }
