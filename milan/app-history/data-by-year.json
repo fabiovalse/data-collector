@@ -18964,11 +18964,11 @@
       "date": "2026-12-19",
       "minTemp": 6.8,
       "maxTemp": 8.5,
-      "meanTemp": 7.5,
+      "meanTemp": 7.6,
       "minHumidity": 92,
-      "maxHumidity": 92,
-      "meanHumidity": 92,
-      "readings": 3
+      "maxHumidity": 95,
+      "meanHumidity": 93.5,
+      "readings": 6
     }
   ]
 }
