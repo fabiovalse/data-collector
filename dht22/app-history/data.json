@@ -6492,11 +6492,11 @@
   {
     "date": "2026-12-19",
     "minTemp": 19.700000762939453,
-    "maxTemp": 20.100000381469727,
-    "meanTemp": 19.9,
+    "maxTemp": 20.299999237060547,
+    "meanTemp": 20,
     "minHumidity": 50,
-    "maxHumidity": 52.79999923706055,
-    "meanHumidity": 51.1,
-    "readings": 4
+    "maxHumidity": 55.900001525878906,
+    "meanHumidity": 52.1,
+    "readings": 5
   }
 ]
