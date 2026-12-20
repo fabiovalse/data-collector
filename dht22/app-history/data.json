@@ -6503,10 +6503,10 @@
     "date": "2026-12-20",
     "minTemp": 20,
     "maxTemp": 20.399999618530273,
-    "meanTemp": 20.1,
+    "meanTemp": 20.2,
     "minHumidity": 53.29999923706055,
     "maxHumidity": 57.79999923706055,
-    "meanHumidity": 54.6,
-    "readings": 4
+    "meanHumidity": 55.2,
+    "readings": 5
   }
 ]
