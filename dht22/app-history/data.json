@@ -6501,12 +6501,12 @@
   },
   {
     "date": "2026-12-20",
-    "minTemp": 20.100000381469727,
+    "minTemp": 20,
     "maxTemp": 20.100000381469727,
     "meanTemp": 20.1,
-    "minHumidity": 54,
+    "minHumidity": 53.29999923706055,
     "maxHumidity": 54,
-    "meanHumidity": 54,
-    "readings": 1
+    "meanHumidity": 53.6,
+    "readings": 2
   }
 ]
