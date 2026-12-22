@@ -6523,10 +6523,10 @@
     "date": "2026-12-22",
     "minTemp": 20.600000381469727,
     "maxTemp": 20.700000762939453,
-    "meanTemp": 20.7,
+    "meanTemp": 20.6,
     "minHumidity": 51.70000076293945,
     "maxHumidity": 56.20000076293945,
-    "meanHumidity": 54,
-    "readings": 2
+    "meanHumidity": 53.2,
+    "readings": 3
   }
 ]
