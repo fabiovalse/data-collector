@@ -19001,12 +19001,12 @@
   },
   {
     "date": "2026-12-24",
-    "minTemp": 6.3,
-    "maxTemp": 7.2,
-    "meanTemp": 6.7,
+    "minTemp": 3.3,
+    "maxTemp": 9.5,
+    "meanTemp": 6.1,
     "minHumidity": 87,
-    "maxHumidity": 87,
-    "meanHumidity": 87,
-    "readings": 3
+    "maxHumidity": 88,
+    "meanHumidity": 87.5,
+    "readings": 6
   }
 ]
