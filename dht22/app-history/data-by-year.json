@@ -6571,8 +6571,8 @@
       "meanTemp": 20.1,
       "minHumidity": 46.599998474121094,
       "maxHumidity": 60.400001525878906,
-      "meanHumidity": 53.8,
-      "readings": 4
+      "meanHumidity": 54,
+      "readings": 5
     }
   ]
 }
