@@ -19031,12 +19031,12 @@
   },
   {
     "date": "2026-12-27",
-    "minTemp": 5,
+    "minTemp": 1.8,
     "maxTemp": 8.3,
-    "meanTemp": 6.1,
+    "meanTemp": 4.2,
     "minHumidity": 99,
     "maxHumidity": 99,
     "meanHumidity": 99,
-    "readings": 3
+    "readings": 6
   }
 ]
