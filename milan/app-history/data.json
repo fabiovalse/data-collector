@@ -19052,11 +19052,11 @@
   {
     "date": "2026-12-29",
     "minTemp": 3.3,
-    "maxTemp": 4.5,
-    "meanTemp": 3.7,
-    "minHumidity": 93,
+    "maxTemp": 11.9,
+    "meanTemp": 6.6,
+    "minHumidity": 88,
     "maxHumidity": 93,
-    "meanHumidity": 93,
-    "readings": 3
+    "meanHumidity": 90.5,
+    "readings": 6
   }
 ]
