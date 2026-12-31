@@ -5,6 +5,9 @@ on:
     - cron: '21 * * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,11 +17,11 @@ jobs:
 
       - name: Sync stored data from Raspberry Pi
         env:
-          API_URL: ${{ secrets.DHT22_HISTORY_URL }} # e.g. http://81.56.143
+          API_URL: ${{ secrets.DHT22_HISTORY_URL }}
         run: |
           response=$(curl -fsS "$API_URL")
-          python3 -c '
-          import os, sys, json
+          RESPONSE="$response" python3 -c '
+          import os, json
           records = json.loads(os.environ["RESPONSE"])
           added = 0
           for filepath, content in records.items():
@@ -30,6 +33,23 @@ jobs:
                   added += 1
           print(f"Total new files added: {added}")
           '
-        env:
-          API_URL: ${{ secrets.DHT22_HISTORY_URL }}
-          RESPONSE: ${{ steps.fetch.outputs.data }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build history data
+        run: node dht22/app-history/build-data.js
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add dht22/
+          if ! git diff --staged --quiet; then
+            git commit -m "Update DHT22 readings ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No new readings to commit."
+          fi
