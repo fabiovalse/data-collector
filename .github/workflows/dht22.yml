@@ -19,9 +19,8 @@ jobs:
         env:
           API_URL: ${{ secrets.DHT22_API_URL }}
         run: |
-          BASE_URL="${API_URL%/}"
-          [[ "$BASE_URL" == */history ]] || BASE_URL="$BASE_URL/history"
-          response=$(curl -fsS "$BASE_URL")
+          HOST_URL=$(echo "$API_URL" | sed -E 's|(https?://[^/]+).*|\1|')
+          response=$(curl -fsS "$HOST_URL/history")
           RESPONSE="$response" python3 -c '
           import os, json
           records = json.loads(os.environ["RESPONSE"])
