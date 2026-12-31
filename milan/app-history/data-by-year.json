@@ -19082,13 +19082,13 @@
     },
     {
       "date": "2026-12-31",
-      "minTemp": 5.5,
+      "minTemp": 2.2,
       "maxTemp": 7.4,
-      "meanTemp": 6.2,
+      "meanTemp": 4.5,
       "minHumidity": 96,
-      "maxHumidity": 96,
-      "meanHumidity": 96,
-      "readings": 3
+      "maxHumidity": 99,
+      "meanHumidity": 97.5,
+      "readings": 6
     }
   ]
 }
