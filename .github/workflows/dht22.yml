@@ -17,9 +17,11 @@ jobs:
 
       - name: Sync stored data from Raspberry Pi
         env:
-          API_URL: ${{ secrets.DHT22_HISTORY_URL }}
+          API_URL: ${{ secrets.DHT22_API_URL }}
         run: |
-          response=$(curl -fsS "$API_URL")
+          BASE_URL="${API_URL%/}"
+          [[ "$BASE_URL" == */history ]] || BASE_URL="$BASE_URL/history"
+          response=$(curl -fsS "$BASE_URL")
           RESPONSE="$response" python3 -c '
           import os, json
           records = json.loads(os.environ["RESPONSE"])
