@@ -1,53 +1,35 @@
 name: DHT22
 
-#on: [push]
-on:  
-  schedule:    
-    - cron: 21 * * * *
+on:
+  schedule:
+    - cron: '21 * * * *'
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    - name: Save data
-      env:
-        API_URL: ${{ secrets.DHT22_API_URL }} 
-      run: |
-        mkdir -p $(date +"dht22/%Y/%m")
-        FILE=./`date +"dht22/%Y/%m/dht22_%Y-%m-%d_%H"`.json
-        if [ -f "$FILE" ]; then
-          echo "$FILE exists. Done for today."
-        else
-          echo "Get today's data"
-          url="$API_URL"
-          response=$(curl -f "$url")
-          status=$?
-          if [ $status -eq 0 ]; then
-            echo $response > $FILE
-            echo "$FILE saved."
-          else
-            echo "curl exit code: ($status) $response"
-            exit $status
-          fi
-        fi
-    - name: Rebuild DHT22 visualization data
-      run: node dht22/app-history/build-data.js
-    - name: git check in
-      env:
-        GIT_OWNER_EMAIL: ${{ secrets.GIT_OWNER_EMAIL }} 
-        PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
-      run: |
-        git config user.email "$GIT_OWNER_EMAIL"
-        git config user.name "fabiovalse"
-        if [[ `git status --porcelain` ]]; then
-          git add .
-          git commit -a -m "Add new dht22 data."
-          git remote rm origin
-          git remote add origin https://fabiovalse:$PUSH_TOKEN@github.com/fabiovalse/data-collector.git
-          git push origin HEAD:main
-        else
-          echo 'unable to detech changes'
-        fi
+      - uses: actions/checkout@v4
+
+      - name: Sync stored data from Raspberry Pi
+        env:
+          API_URL: ${{ secrets.DHT22_HISTORY_URL }} # e.g. http://81.56.143
+        run: |
+          response=$(curl -fsS "$API_URL")
+          python3 -c '
+          import os, sys, json
+          records = json.loads(os.environ["RESPONSE"])
+          added = 0
+          for filepath, content in records.items():
+              if not os.path.exists(filepath):
+                  os.makedirs(os.path.dirname(filepath), exist_ok=True)
+                  with open(filepath, "w", encoding="utf-8") as f:
+                      json.dump(content, f)
+                  print(f"Saved {filepath}")
+                  added += 1
+          print(f"Total new files added: {added}")
+          '
+        env:
+          API_URL: ${{ secrets.DHT22_HISTORY_URL }}
+          RESPONSE: ${{ steps.fetch.outputs.data }}
