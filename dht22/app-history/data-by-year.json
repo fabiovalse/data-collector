@@ -6638,13 +6638,13 @@
     },
     {
       "date": "2027-01-02",
-      "minTemp": 18.9,
+      "minTemp": 18.7,
       "maxTemp": 19.4,
-      "meanTemp": 19.1,
-      "minHumidity": 51.4,
-      "maxHumidity": 53.1,
-      "meanHumidity": 52.2,
-      "readings": 7
+      "meanTemp": 19,
+      "minHumidity": 49.6,
+      "maxHumidity": 53.9,
+      "meanHumidity": 52.1,
+      "readings": 15
     }
   ]
 }
