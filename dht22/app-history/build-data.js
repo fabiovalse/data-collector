@@ -4,14 +4,14 @@
  * for the weather wheel visualization.
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
-const BASE_DIR = path.join(__dirname, '..');
-const OUTPUT_FILE = path.join(__dirname, 'data.json');
-const OUTPUT_BY_YEAR = path.join(__dirname, 'data-by-year.json');
+const BASE_DIR = path.join(__dirname, "..");
+const OUTPUT_FILE = path.join(__dirname, "data.json");
+const OUTPUT_BY_YEAR = path.join(__dirname, "data-by-year.json");
 
-const years = ['2024', '2025', '2026', '2027'];
+const years = ["2024", "2025", "2026", "2027"];
 
 // Plausible range for an indoor DHT22 sensor
 const TEMP_MIN = 14;
@@ -21,12 +21,14 @@ const HUMIDITY_MAX = 100;
 
 function readSensorFile(filePath) {
   try {
-    const raw = fs.readFileSync(filePath, 'utf8');
-    // Files contain a JSON-encoded string of a JSON object
-    const parsed = JSON.parse(JSON.parse(raw));
+    const raw = fs.readFileSync(filePath, "utf8");
+    let parsed = JSON.parse(raw);
+    if (typeof parsed === "string") {
+      parsed = JSON.parse(parsed);
+    }
     return {
       temperature: parsed.temperature,
-      humidity: parsed.humidity
+      humidity: parsed.humidity,
     };
   } catch (e) {
     return null;
@@ -40,11 +42,17 @@ function aggregateData() {
     const yearDir = path.join(BASE_DIR, year);
     if (!fs.existsSync(yearDir)) continue;
 
-    const months = fs.readdirSync(yearDir).filter(m => /^\d{2}$/.test(m)).sort();
+    const months = fs
+      .readdirSync(yearDir)
+      .filter((m) => /^\d{2}$/.test(m))
+      .sort();
 
     for (const month of months) {
       const monthDir = path.join(yearDir, month);
-      const files = fs.readdirSync(monthDir).filter(f => f.endsWith('.json')).sort();
+      const files = fs
+        .readdirSync(monthDir)
+        .filter((f) => f.endsWith(".json"))
+        .sort();
 
       for (const file of files) {
         // Parse filename: dht22_YYYY-MM-DD_HH.json
@@ -59,10 +67,17 @@ function aggregateData() {
           dailyData[date] = { temps: [], humidities: [] };
         }
         // Discard readings outside plausible range
-        if (reading.temperature >= TEMP_MIN && reading.temperature <= TEMP_MAX) {
+        if (
+          reading.temperature >= TEMP_MIN &&
+          reading.temperature <= TEMP_MAX
+        ) {
           dailyData[date].temps.push(reading.temperature);
         }
-        if (reading.humidity != null && reading.humidity >= HUMIDITY_MIN && reading.humidity <= HUMIDITY_MAX) {
+        if (
+          reading.humidity != null &&
+          reading.humidity >= HUMIDITY_MIN &&
+          reading.humidity <= HUMIDITY_MAX
+        ) {
           dailyData[date].humidities.push(reading.humidity);
         }
       }
@@ -84,26 +99,35 @@ function aggregateData() {
         minHumidity: humidities.length ? Math.min(...humidities) : null,
         maxHumidity: humidities.length ? Math.max(...humidities) : null,
         meanHumidity: humidities.length
-          ? +(humidities.reduce((s, v) => s + v, 0) / humidities.length).toFixed(1)
+          ? +(
+              humidities.reduce((s, v) => s + v, 0) / humidities.length
+            ).toFixed(1)
           : null,
-        readings: temps.length
+        readings: temps.length,
       };
     });
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(result, null, 2));
   console.log(`Written ${result.length} daily records to ${OUTPUT_FILE}`);
-  console.log(`Date range: ${result[0].date} to ${result[result.length - 1].date}`);
+  console.log(
+    `Date range: ${result[0].date} to ${result[result.length - 1].date}`,
+  );
 
   // Group by year for the weather wheel
   const byYear = {};
-  result.forEach(d => {
+  result.forEach((d) => {
     const year = d.date.slice(0, 4);
     if (!byYear[year]) byYear[year] = [];
     byYear[year].push(d);
   });
   fs.writeFileSync(OUTPUT_BY_YEAR, JSON.stringify(byYear, null, 2));
   console.log(`Written year-grouped data to ${OUTPUT_BY_YEAR}`);
-  console.log('Years:', Object.keys(byYear).map(y => `${y}: ${byYear[y].length} days`).join(', '));
+  console.log(
+    "Years:",
+    Object.keys(byYear)
+      .map((y) => `${y}: ${byYear[y].length} days`)
+      .join(", "),
+  );
 }
 
 aggregateData();

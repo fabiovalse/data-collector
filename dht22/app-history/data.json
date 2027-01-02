@@ -6582,11 +6582,61 @@
   {
     "date": "2026-12-28",
     "minTemp": 19.5,
-    "maxTemp": 19.700000762939453,
-    "meanTemp": 19.6,
+    "maxTemp": 20,
+    "meanTemp": 19.8,
     "minHumidity": 48.400001525878906,
-    "maxHumidity": 49.599998474121094,
-    "meanHumidity": 49,
-    "readings": 2
+    "maxHumidity": 53.1,
+    "meanHumidity": 50.8,
+    "readings": 4
+  },
+  {
+    "date": "2026-12-29",
+    "minTemp": 19.7,
+    "maxTemp": 20.1,
+    "meanTemp": 19.9,
+    "minHumidity": 53.9,
+    "maxHumidity": 62,
+    "meanHumidity": 58.8,
+    "readings": 3
+  },
+  {
+    "date": "2026-12-30",
+    "minTemp": 18.5,
+    "maxTemp": 20.1,
+    "meanTemp": 19.5,
+    "minHumidity": 45.8,
+    "maxHumidity": 52.3,
+    "meanHumidity": 50.3,
+    "readings": 4
+  },
+  {
+    "date": "2026-12-31",
+    "minTemp": 19.2,
+    "maxTemp": 19.5,
+    "meanTemp": 19.4,
+    "minHumidity": 50.6,
+    "maxHumidity": 56.8,
+    "meanHumidity": 52.7,
+    "readings": 13
+  },
+  {
+    "date": "2027-01-01",
+    "minTemp": 18.7,
+    "maxTemp": 19.4,
+    "meanTemp": 19.1,
+    "minHumidity": 47.3,
+    "maxHumidity": 55.8,
+    "meanHumidity": 48.9,
+    "readings": 24
+  },
+  {
+    "date": "2027-01-02",
+    "minTemp": 18.9,
+    "maxTemp": 19.4,
+    "meanTemp": 19.1,
+    "minHumidity": 51.4,
+    "maxHumidity": 53.1,
+    "meanHumidity": 52.2,
+    "readings": 7
   }
 ]
