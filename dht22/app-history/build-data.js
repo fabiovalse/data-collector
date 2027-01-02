@@ -11,7 +11,7 @@ const BASE_DIR = path.join(__dirname, '..');
 const OUTPUT_FILE = path.join(__dirname, 'data.json');
 const OUTPUT_BY_YEAR = path.join(__dirname, 'data-by-year.json');
 
-const years = ['2024', '2025', '2026'];
+const years = ['2024', '2025', '2026', '2027'];
 
 // Plausible range for an indoor DHT22 sensor
 const TEMP_MIN = 14;
